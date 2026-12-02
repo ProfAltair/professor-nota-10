@@ -1,0 +1,9 @@
+{
+  "name": "PROFESSOR COMPLETO",
+  "short_name": "Professor Completo",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#122b45",
+  "description": "Central pedagógica gratuita para professores."
+}

@@ -1,188 +1,313 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PROFESSOR NOTA 10</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#122b45">
+<meta name="description" content="PROFESSOR COMPLETO — ambiente pedagógico gratuito para planejamento, avaliação, inclusão e acompanhamento da aprendizagem.">
+<title>PROFESSOR COMPLETO | Central Pedagógica</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-:root{--navy:#102b46;--teal:#087e83;--mint:#e7f5f2;--yellow:#f4c84a;--ink:#203246;--muted:#667789;--line:#dce5eb;--bg:#f4f7fa;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
-aside{background:var(--navy);color:#fff;padding:25px 17px;display:flex;flex-direction:column;gap:20px}
-.brand{padding:5px 10px 20px;border-bottom:1px solid #ffffff25}.brand-mark{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--yellow);color:var(--navy);font-weight:900;font-size:20px;margin-bottom:12px}.brand h1{font-size:20px;line-height:1.15;margin:0;letter-spacing:.3px}.brand p{font-size:11px;color:#b8cbd9;margin:7px 0 0;letter-spacing:1.3px}
-.nav-label{font-size:10px;color:#9db4c5;letter-spacing:1.5px;padding:0 11px;margin:4px 0}.nav button{display:flex;gap:12px;align-items:center;width:100%;border:0;background:transparent;color:#d8e5ee;padding:12px;border-radius:10px;text-align:left;margin:3px 0}.nav button:hover,.nav button.active{background:#ffffff18;color:#fff}.nav .ico{width:22px;text-align:center;font-size:17px}.side-note{margin-top:auto;padding:14px;border:1px solid #ffffff2a;border-radius:12px;color:#c5d5e0;font-size:12px}
-main{min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:2}.topbar strong{font-size:14px}.top-actions{display:flex;align-items:center;gap:12px}.pill{border-radius:99px;background:#fff5d6;color:#795a00;padding:6px 11px;font-size:11px;font-weight:700}.avatar{background:var(--mint);color:var(--teal);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800}
-.content{padding:30px 34px;max-width:1450px;margin:auto}.eyebrow{color:var(--teal);font-weight:800;letter-spacing:1.4px;font-size:11px;text-transform:uppercase}.welcome{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:24px}.welcome h2{font-size:29px;color:var(--navy);margin:5px 0}.welcome p{color:var(--muted);margin:0}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;background:var(--teal);color:white}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#e9f1f5;color:var(--navy)}.btn.outline{background:white;color:var(--teal);border:1px solid #a8cecc}.btn.small{padding:7px 10px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 3px 12px #16324a08}.metric{display:flex;align-items:center;gap:14px}.metric .bubble{width:45px;height:45px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:21px}.metric strong{font-size:24px;color:var(--navy);display:block}.metric span{color:var(--muted);font-size:12px}.section-title{font-size:17px;color:var(--navy);margin:0 0 14px}.module-card{display:flex;flex-direction:column;gap:10px;min-height:175px}.module-card .bubble{width:42px;height:42px;border-radius:12px;background:#eef5f8;display:grid;place-items:center;font-size:21px}.module-card h3{margin:0;color:var(--navy);font-size:16px}.module-card p{margin:0;color:var(--muted);font-size:12px;flex:1}.module-card button{align-self:flex-start}
-.panel{display:none}.panel.active{display:block}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:750;color:#41566a}input,select,textarea{width:100%;border:1px solid #cbd8e1;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink)}textarea{min-height:88px;resize:vertical}input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #f4c84a;outline-offset:2px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.output{margin-top:20px;border:1px solid #b9d8d3;background:#f8fcfb;border-radius:12px;padding:18px;display:none}.output h3{margin:0 0 10px;color:var(--navy)}.output pre{white-space:pre-wrap;font:14px/1.6 inherit;margin:0;color:#30475b}.output .out-actions{display:flex;gap:8px;margin-top:14px}.hint{font-size:12px;color:var(--muted)}.tag{display:inline-block;background:#edf5f6;color:#17696d;border-radius:99px;padding:4px 8px;font-size:11px;font-weight:700;margin:2px}
-.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}.table th{color:#536779;background:#f8fafb}.source{overflow-wrap:anywhere}.status{font-size:11px;font-weight:800;color:#8b6200;background:#fff3ce;padding:4px 8px;border-radius:99px}.notice{padding:14px 16px;border-left:4px solid var(--yellow);background:#fff9e8;border-radius:8px;color:#66521b;font-size:13px;margin:16px 0}.good{border-left-color:var(--teal);background:#eff9f7;color:#285d5a}.hidden{display:none!important}.bar{height:9px;border-radius:9px;background:#e8eef2;overflow:hidden}.bar span{display:block;height:100%;background:var(--teal)}.report-row{display:grid;grid-template-columns:1fr 70px;gap:12px;align-items:center;margin:12px 0}.report-row b{font-size:12px}
-footer{padding:22px 34px;color:#8292a0;font-size:11px}
-@media(max-width:900px){.shell{grid-template-columns:1fr}aside{padding:12px;position:static}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 12px}.brand-mark{margin:0}.brand h1{font-size:17px}.brand p{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.side-note{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.topbar{padding:0 18px}.content{padding:22px 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){.grid,.form-grid{grid-template-columns:1fr}.welcome{display:block}.welcome .btn{margin-top:14px}.topbar{height:58px}.content{padding:18px 13px}.nav button{font-size:12px}.nav .ico{display:none}}
-@media print{aside,.topbar,.welcome .btn,.actions,.out-actions,footer{display:none!important}.shell{display:block}.content{padding:0}.panel{display:none!important}.panel.active{display:block!important}.output{display:block!important;border:0}}
-</style></head>
+:root{--navy:#122b45;--navy2:#1d4566;--blue:#246b91;--teal:#168b83;--gold:#e8bd61;--bg:#f3f6fa;--paper:#fff;--ink:#1d2937;--muted:#64748b;--line:#dce5ee;--soft:#eaf2f7;--green:#16794b;--red:#a83d3d;--shadow:0 8px 26px #122b4510}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}
+.hero{background:linear-gradient(120deg,#10263e,#1d5575 68%,#168b83);color:#fff;padding:30px max(18px,calc((100% - 1180px)/2));position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:320px;height:320px;border:1px solid #ffffff25;border-radius:50%;right:4%;top:-180px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}
+.brandline{color:#f4d88e;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.1;margin:9px 0}.hero p{color:#e2edf4;margin:0;max-width:680px}.hero .creator{margin-top:18px;color:#f5d98f;font-size:.8rem;font-weight:800;letter-spacing:.08em}
+.wrap{max-width:1180px;margin:auto;padding:18px 18px 44px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.status{font-size:.8rem;color:var(--muted)}.status b{color:var(--green)}
+.nav{display:flex;gap:7px;overflow:auto;padding:3px 0 14px;scrollbar-width:thin}
+.nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
+.nav button.active{background:var(--navy);border-color:var(--navy);color:white}
+.view{display:none}.view.active{display:block}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+h2{font-size:1.35rem;line-height:1.25;margin:0 0 8px;color:var(--navy)}h3{font-size:1.03rem;margin:18px 0 8px;color:var(--navy)}p{margin:8px 0}.muted{color:var(--muted)}.small{font-size:.86rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.tile{display:block;text-align:left;background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;color:var(--ink);cursor:pointer;text-decoration:none;transition:.15s;min-height:130px}
+.tile:hover{transform:translateY(-2px);border-color:#9bb8ca;box-shadow:var(--shadow)}
+.tile .ico{font-size:1.65rem}.tile strong{display:block;color:var(--navy);font-size:1rem;margin:5px 0}.tile span{display:block;color:var(--muted);font-size:.87rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.kpi{padding:14px;border-radius:13px;background:var(--soft);border:1px solid #dce9f1}.kpi b{font-size:1.5rem;color:var(--navy);display:block}.kpi span{font-size:.82rem;color:var(--muted)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-size:.88rem;font-weight:700;color:#34465a;margin:11px 0}
+input,select,textarea{width:100%;margin-top:5px;padding:11px 12px;border:1px solid #cbd7e2;border-radius:10px;background:#fff;color:var(--ink);outline:none}
+textarea{min-height:95px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #246b911c}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--navy);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer;text-decoration:none}
+.btn.secondary{background:#eaf2f7;color:var(--navy);border:1px solid #d5e2ec}.btn.teal{background:var(--teal)}.btn.danger{background:#a83d3d}.btn.smallbtn{padding:7px 10px;font-size:.82rem}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.notice{padding:13px 15px;border-radius:12px;background:#fff8e7;border:1px solid #f0dfa9;color:#5c4a1e;font-size:.88rem;margin:12px 0}
+.info{padding:13px 15px;border-radius:12px;background:#edf6fa;border:1px solid #d5e8f0;color:#27495c;font-size:.88rem;margin:12px 0}
+.output{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px;line-height:1.65;margin-top:14px;min-height:70px}
+.list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}.item strong{color:var(--navy)}.item a{color:var(--blue);font-weight:700}
+.tag{display:inline-block;border-radius:999px;background:#eaf2f7;color:#24506a;padding:3px 9px;font-size:.75rem;font-weight:800;margin:2px}
+.subject-card{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fff}.subject-card h3{margin:0 0 5px}.subject-card p{font-size:.84rem;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 8px}th{background:#f3f7fa;color:var(--navy)}
+.empty{padding:16px;border:1px dashed #bdcbd7;border-radius:12px;color:var(--muted);text-align:center}
+footer{background:#10263e;color:#e5edf3;text-align:center;padding:24px 15px}footer strong{color:#f1d48c;letter-spacing:.07em}
+.hidden{display:none!important}
+@media(max-width:600px){.hero{padding:25px 17px}.wrap{padding:14px 12px 34px}.panel{padding:15px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:13px;min-height:145px}.nav button{padding:9px 12px;font-size:.85rem}}
+@media print{.hero,.nav,.topbar,.actions,.no-print,footer{display:none!important}body{background:#fff}.wrap{max-width:none;padding:0}.panel{box-shadow:none;border:0;padding:0}.view{display:none!important}.view.active{display:block!important}.output{border:0}}
+</style>
+</head>
 <body>
-<div class="shell">
-<aside>
- <div class="brand"><div class="brand-mark">10</div><div><h1>PROFESSOR<br>NOTA 10</h1><p>INTELIGÊNCIA PEDAGÓGICA</p></div></div>
- <div class="nav-label">ÁREA DE TRABALHO</div>
- <nav class="nav" aria-label="Navegação principal">
-  <button class="active" data-page="inicio"><span class="ico">⌂</span>Visão geral</button>
-  <button data-page="planejamento"><span class="ico">▤</span>Planejamento</button>
-  <button data-page="provas"><span class="ico">✎</span>Provas e simulados</button>
-  <button data-page="adaptadas"><span class="ico">◉</span>Atividades adaptadas</button>
-  <button data-page="relatorios"><span class="ico">▥</span>Relatórios</button>
-  <button data-page="biblioteca"><span class="ico">▣</span>Biblioteca e fontes</button>
-  <button data-page="config"><span class="ico">⚙</span>Orientações</button>
- </nav>
- <div class="side-note"><b>Educação inclusiva</b><br>Planejar com equidade é reconhecer diferentes caminhos para aprender.</div>
-</aside>
-<main>
- <header class="topbar"><strong id="crumb">Visão geral</strong><div class="top-actions"><span class="pill">MODO DEMONSTRAÇÃO</span><div class="avatar">P</div></div></header>
- <div class="content">
-  <section class="panel active" id="inicio">
-   <div class="welcome"><div><div class="eyebrow">CENTRAL PEDAGÓGICA</div><h2>Olá, professor(a)!</h2><p>Organize suas aulas, avaliações e estratégias inclusivas em um só lugar.</p></div><button class="btn" onclick="go('planejamento')">＋ Criar planejamento</button></div>
-   <div class="grid" style="margin-bottom:25px">
-    <div class="card metric"><div class="bubble">▤</div><div><strong>01</strong><span>Planejamentos de exemplo</span></div></div>
-    <div class="card metric"><div class="bubble">✎</div><div><strong>02</strong><span>Avaliações demonstrativas</span></div></div>
-    <div class="card metric"><div class="bubble">◉</div><div><strong>08</strong><span>Possibilidades de adaptação</span></div></div>
-   </div>
-   <h3 class="section-title">Ferramentas pedagógicas</h3>
-   <div class="grid">
-    <div class="card module-card"><div class="bubble">▤</div><h3>Planejamento pedagógico</h3><p>Crie planos com objetivos, metodologia, avaliação e alinhamento à BNCC.</p><button class="btn outline small" onclick="go('planejamento')">Acessar módulo →</button></div>
-    <div class="card module-card"><div class="bubble">✎</div><h3>Provas e simulados</h3><p>Monte questões, gabaritos e critérios de correção por etapa escolar.</p><button class="btn outline small" onclick="go('provas')">Acessar módulo →</button></div>
-    <div class="card module-card"><div class="bubble">◉</div><h3>Atividades adaptadas</h3><p>Planeje acessibilidade a partir das barreiras e preferências do estudante.</p><button class="btn outline small" onclick="go('adaptadas')">Acessar módulo →</button></div>
-    <div class="card module-card"><div class="bubble">▥</div><h3>Relatórios de desempenho</h3><p>Registre evidências, avanços, pontos de atenção e próximos passos.</p><button class="btn outline small" onclick="go('relatorios')">Acessar módulo →</button></div>
-    <div class="card module-card"><div class="bubble">▣</div><h3>Biblioteca e fontes</h3><p>Consulte a BNCC e acompanhe os documentos de referência.</p><button class="btn outline small" onclick="go('biblioteca')">Acessar módulo →</button></div>
-    <div class="card module-card"><div class="bubble">⚙</div><h3>Orientações de uso</h3><p>Veja os limites do protótipo, cuidados com dados e roteiro rápido.</p><button class="btn outline small" onclick="go('config')">Acessar módulo →</button></div>
-   </div>
-   <div class="notice good"><b>Compromisso inclusivo:</b> as adaptações não reduzem automaticamente as expectativas de aprendizagem. O professor decide com base nas evidências e no contexto de cada estudante.</div>
+<header class="hero">
+  <div class="brandline">Central Pedagógica Digital • Acesso gratuito</div>
+  <h1>🎓 PROFESSOR COMPLETO</h1>
+  <p>Planeje, avalie, adapte atividades e acompanhe a aprendizagem — do 6º ao 9º ano do Ensino Fundamental e da 1ª à 3ª série do Ensino Médio.</p>
+  <div class="creator">CRIADO POR PROFESSOR ALTAIR DE JESUS</div>
+</header>
+<main class="wrap">
+  <div class="topbar no-print"><span class="status">Versão demonstrativa • <b>funcional sem cadastro</b></span><button class="btn secondary smallbtn" id="installHelp">＋ Instalar no celular</button></div>
+  <nav class="nav no-print" id="nav">
+    <button class="active" data-view="home">Início</button>
+    <button data-view="planner">Planejamento</button>
+    <button data-view="assessment">Provas e simulados</button>
+    <button data-view="inclusive">Inclusão / PCD</button>
+    <button data-view="report">Desempenho</button>
+    <button data-view="classes">Turmas</button>
+    <button data-view="curriculum">Banco curricular</button>
+    <button data-view="saved">Meus materiais</button>
+  </nav>
+
+  <section class="view active" id="home">
+    <div class="panel">
+      <h2>Bem-vindo ao PROFESSOR COMPLETO</h2>
+      <p class="muted">Um espaço de apoio pedagógico para professores das redes pública e privada. Use os módulos para organizar o trabalho docente e consulte os documentos curriculares oficiais do Rio de Janeiro.</p>
+      <div class="kpis">
+        <div class="kpi"><b id="kClasses">0</b><span>Turmas cadastradas neste navegador</span></div>
+        <div class="kpi"><b id="kMaterials">0</b><span>Materiais salvos neste navegador</span></div>
+        <div class="kpi"><b id="kReports">0</b><span>Registros de desempenho</span></div>
+      </div>
+    </div>
+    <div class="tiles">
+      <button class="tile" data-open="planner"><div class="ico">📚</div><strong>Planejamento pedagógico</strong><span>Plano de aula, sequência didática e planejamento por período.</span></button>
+      <button class="tile" data-open="assessment"><div class="ico">📝</div><strong>Provas e simulados</strong><span>Organize questões, critérios, instruções e gabarito.</span></button>
+      <button class="tile" data-open="inclusive"><div class="ico">♿</div><strong>Atividades inclusivas</strong><span>Adaptações de acesso, comunicação, materiais e respostas.</span></button>
+      <button class="tile" data-open="report"><div class="ico">📊</div><strong>Relatório de desempenho</strong><span>Registre resultados e gere uma síntese pedagógica.</span></button>
+      <button class="tile" data-open="curriculum"><div class="ico">📖</div><strong>Banco curricular</strong><span>Consulte BNCC e documentos curriculares da SEEDUC-RJ.</span></button>
+      <button class="tile" data-open="classes"><div class="ico">🏫</div><strong>Organização de turmas</strong><span>Cadastre séries, componentes e turnos.</span></button>
+    </div>
+    <div class="notice"><b>Privacidade:</b> esta versão funciona sem login. As informações ficam armazenadas apenas no navegador e aparelho utilizados. Não registre dados sensíveis nem compartilhe relatórios identificáveis de estudantes.</div>
   </section>
 
-  <section class="panel" id="planejamento">
-   <div class="welcome"><div><div class="eyebrow">MÓDULO 01</div><h2>Planejamento pedagógico</h2><p>Estruture uma proposta de ensino clara, intencional e inclusiva.</p></div></div>
-   <div class="card"><div class="form-grid">
-    <div class="field"><label for="etapa">Etapa/modalidade</label><select id="etapa"><option>Ensino Fundamental - Anos Iniciais</option><option>Ensino Fundamental - Anos Finais</option><option>Ensino Médio</option><option>Educação Infantil</option><option>EJA</option></select></div>
-    <div class="field"><label for="ano">Ano/série</label><input id="ano" placeholder="Ex.: 6º ano"></div>
-    <div class="field"><label for="disc">Componente curricular</label><input id="disc" placeholder="Ex.: Matemática"></div>
-    <div class="field"><label for="periodo">Duração/período</label><input id="periodo" placeholder="Ex.: 2 aulas de 50 minutos"></div>
-    <div class="field full"><label for="tema">Tema/conteúdo</label><input id="tema" placeholder="Ex.: Frações no cotidiano"></div>
-    <div class="field full"><label for="objetivos">Objetivos de aprendizagem</label><textarea id="objetivos" placeholder="O que os estudantes deverão aprender ou demonstrar?"></textarea></div>
-    <div class="field"><label for="bncc">Habilidade BNCC (código, se conhecido)</label><input id="bncc" placeholder="Ex.: EF06MA07"></div>
-    <div class="field"><label for="recursos">Recursos didáticos</label><input id="recursos" placeholder="Ex.: material concreto, quadro, cartões"></div>
-    <div class="field full"><label for="metodo">Metodologia e etapas</label><textarea id="metodo" placeholder="Descreva acolhida, desenvolvimento, prática e fechamento."></textarea></div>
-    <div class="field full"><label for="avaliacao">Avaliação/evidências de aprendizagem</label><textarea id="avaliacao" placeholder="Como observará a aprendizagem?"></textarea></div>
-    <div class="field full"><label for="inclusao">Acessibilidade e estratégias inclusivas</label><textarea id="inclusao" placeholder="Recursos, formas alternativas de participação e barreiras a remover."></textarea></div>
-   </div><div class="actions"><button class="btn" onclick="makePlan()">Gerar planejamento</button><button class="btn secondary" onclick="clearFields('planejamento')">Limpar</button></div></div>
-   <div class="output" id="planOut"><h3>Planejamento gerado — revise antes de utilizar</h3><pre id="planText"></pre><div class="out-actions"><button class="btn small" onclick="copyOut('planText')">Copiar texto</button><button class="btn secondary small" onclick="window.print()">Imprimir / salvar PDF</button></div></div>
+  <section class="view" id="planner">
+    <div class="panel">
+      <h2>📚 Planejamento pedagógico</h2>
+      <p class="muted">Preencha os campos e gere uma estrutura editável para revisar conforme o currículo da rede, o projeto pedagógico e as necessidades da turma.</p>
+      <div class="row">
+        <label>Etapa / série<select id="pgrade"></select></label>
+        <label>Componente curricular<select id="psubject"></select></label>
+        <label>Período<select id="pperiod"><option>1º trimestre</option><option>2º trimestre</option><option>3º trimestre</option><option>Planejamento semanal</option><option>Aula única</option></select></label>
+        <label>Tipo de planejamento<select id="ptype"><option>Plano de aula</option><option>Sequência didática</option><option>Planejamento semanal</option><option>Planejamento trimestral</option></select></label>
+      </div>
+      <label>Objeto de conhecimento / conteúdo<input id="ptopic" placeholder="Digite o conteúdo a ser trabalhado"></label>
+      <label>Habilidade / objetivo de aprendizagem<textarea id="pobjective" placeholder="Informe a habilidade BNCC ou objetivo curricular, se já tiver selecionado no documento oficial."></textarea></label>
+      <label>Contexto, recursos e observações<textarea id="pnotes" placeholder="Conhecimentos prévios, recursos disponíveis, perfil geral da turma, estratégias..."></textarea></label>
+      <div class="actions"><button class="btn" id="makePlan">Gerar estrutura de planejamento</button><button class="btn secondary" id="savePlan">Salvar material</button><button class="btn secondary" onclick="window.print()">Imprimir / PDF</button></div>
+      <div id="planOutput" class="output" aria-live="polite">O planejamento gerado aparecerá aqui.</div>
+    </div>
   </section>
 
-  <section class="panel" id="provas">
-   <div class="welcome"><div><div class="eyebrow">MÓDULO 02</div><h2>Provas e simulados</h2><p>Gere uma estrutura de avaliação com questões-modelo e gabarito.</p></div></div>
-   <div class="card"><div class="form-grid">
-    <div class="field"><label for="pdisc">Disciplina</label><input id="pdisc" placeholder="Ex.: Língua Portuguesa"></div>
-    <div class="field"><label for="pano">Ano/série</label><input id="pano" placeholder="Ex.: 8º ano"></div>
-    <div class="field full"><label for="ptema">Tema/conteúdo</label><input id="ptema" placeholder="Ex.: Interpretação de texto"></div>
-    <div class="field"><label for="qtd">Quantidade de questões</label><select id="qtd"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
-    <div class="field"><label for="tipo">Tipo de avaliação</label><select id="tipo"><option>Prova</option><option>Simulado</option><option>Atividade avaliativa</option></select></div>
-    <div class="field"><label for="tipos">Formato predominante</label><select id="tipos"><option>Múltipla escolha</option><option>Verdadeiro ou falso</option><option>Discursiva</option><option>Questões variadas</option></select></div>
-    <div class="field"><label for="nivel">Nível de dificuldade</label><select id="nivel"><option>Progressivo (fácil a desafiador)</option><option>Introdutório</option><option>Intermediário</option><option>Avançado</option></select></div>
-    <div class="field full"><label for="habilidades">Habilidades/objetivos avaliados</label><textarea id="habilidades" placeholder="Quais aprendizagens serão verificadas?"></textarea></div>
-   </div><div class="actions"><button class="btn" onclick="makeTest()">Gerar avaliação-modelo</button><button class="btn secondary" onclick="clearFields('provas')">Limpar</button></div><p class="hint">O protótipo gera uma estrutura editável e questões-modelo. Revise a correção conceitual, a adequação curricular e o nível de dificuldade.</p></div>
-   <div class="output" id="testOut"><h3>Avaliação-modelo — revise e personalize</h3><pre id="testText"></pre><div class="out-actions"><button class="btn small" onclick="copyOut('testText')">Copiar texto</button><button class="btn secondary small" onclick="window.print()">Imprimir / salvar PDF</button></div></div>
+  <section class="view" id="assessment">
+    <div class="panel">
+      <h2>📝 Provas, atividades avaliativas e simulados</h2>
+      <p class="muted">Monte a estrutura da avaliação. Acrescente questões manualmente e revise os conteúdos e o gabarito antes de aplicar.</p>
+      <div class="row">
+        <label>Etapa / série<select id="egrade"></select></label>
+        <label>Componente curricular<select id="esubject"></select></label>
+        <label>Tipo<select id="etype"><option>Prova</option><option>Simulado</option><option>Atividade avaliativa</option><option>Recuperação / recomposição</option></select></label>
+        <label>Quantidade de questões<input type="number" id="ecount" min="1" max="40" value="10"></label>
+      </div>
+      <label>Conteúdos / objetos de conhecimento<textarea id="etopics" placeholder="Liste os conteúdos que serão avaliados."></textarea></label>
+      <label>Orientações ao estudante<textarea id="einstructions" placeholder="Ex.: leia cada questão, justifique as respostas discursivas..."></textarea></label>
+      <h3>Questões da avaliação</h3>
+      <div id="questionList" class="list"><div class="empty">Adicione as questões que farão parte da avaliação.</div></div>
+      <div class="actions"><button class="btn secondary" id="addQuestion">＋ Adicionar questão</button><button class="btn" id="makeAssessment">Gerar folha de avaliação</button><button class="btn secondary" id="saveAssessment">Salvar material</button><button class="btn secondary" onclick="window.print()">Imprimir / PDF</button></div>
+      <div id="assessmentOutput" class="output">A folha de avaliação aparecerá aqui.</div>
+    </div>
   </section>
 
-  <section class="panel" id="adaptadas">
-   <div class="welcome"><div><div class="eyebrow">MÓDULO 03</div><h2>Atividades adaptadas</h2><p>Comece pela barreira encontrada, não por suposições sobre o diagnóstico.</p></div></div>
-   <div class="notice"><b>Atenção:</b> a condição ou diagnóstico, isoladamente, não determina o que o estudante consegue fazer. Considere sua comunicação, autonomia, preferências, recursos habituais e objetivo curricular.</div>
-   <div class="card"><div class="form-grid">
-    <div class="field"><label for="necessidade">Necessidade/condição (opcional)</label><select id="necessidade"><option>Não informar / prefiro descrever a barreira</option><option>Deficiência visual</option><option>Deficiência auditiva / surdez</option><option>Deficiência física ou motora</option><option>Deficiência intelectual</option><option>TEA</option><option>Dislexia</option><option>TDAH</option><option>Deficiência múltipla</option><option>Outra necessidade específica</option></select></div>
-    <div class="field"><label for="objetivoA">Objetivo de aprendizagem</label><input id="objetivoA" placeholder="Ex.: identificar ideia principal"></div>
-    <div class="field full"><label for="barreira">Barreiras observadas na atividade</label><textarea id="barreira" placeholder="Ex.: enunciados longos dificultam o acesso à tarefa; estudante responde oralmente com mais autonomia."></textarea></div>
-    <div class="field full"><label for="preferencias">Preferências, potencialidades e recursos que funcionam</label><textarea id="preferencias" placeholder="Ex.: imagens, leitura compartilhada, teclado, comunicação alternativa, material concreto."></textarea></div>
-    <div class="field"><label for="formatoA">Forma de resposta acessível</label><select id="formatoA"><option>Escolha do estudante / a definir</option><option>Resposta oral</option><option>Digitação ou tecnologia assistiva</option><option>Apontar, selecionar ou parear</option><option>Desenho, esquema ou material concreto</option><option>Resposta escrita</option></select></div>
-    <div class="field"><label for="apoioA">Apoios/recursos disponíveis</label><input id="apoioA" placeholder="Ex.: leitor de tela, intérprete, pranchas"></div>
-    <div class="field full"><label for="conteudoA">Conteúdo ou atividade original</label><textarea id="conteudoA" placeholder="Descreva a tarefa que deseja adaptar."></textarea></div>
-   </div><div class="actions"><button class="btn" onclick="makeAdapt()">Gerar proposta adaptada</button><button class="btn secondary" onclick="clearFields('adaptadas')">Limpar</button></div></div>
-   <div class="output" id="adaptOut"><h3>Proposta de atividade adaptada</h3><pre id="adaptText"></pre><div class="out-actions"><button class="btn small" onclick="copyOut('adaptText')">Copiar texto</button><button class="btn secondary small" onclick="window.print()">Imprimir / salvar PDF</button></div></div>
+  <section class="view" id="inclusive">
+    <div class="panel">
+      <h2>♿ Atividade adaptada e acessibilidade</h2>
+      <p class="muted">A adaptação deve remover barreiras e ampliar a participação, preservando o objetivo de aprendizagem sempre que possível. Selecione apoios conforme as necessidades observadas e o diálogo com o estudante, família e equipe escolar.</p>
+      <div class="row">
+        <label>Etapa / série<select id="agrade"></select></label>
+        <label>Componente curricular<select id="asubject"></select></label>
+        <label>Formato de apoio<select id="astrategy"><option>Linguagem simples e instruções curtas</option><option>Fonte ampliada, contraste e espaçamento</option><option>Descrição oral e apoio auditivo</option><option>Comunicação alternativa / recursos visuais</option><option>Material tátil e manipulável</option><option>Atividade dividida em pequenas etapas</option><option>Tempo ampliado e pausas planejadas</option><option>Resposta oral, apontamento ou tecnologia assistiva</option><option>Exemplos concretos e modelagem</option><option>Redução de estímulos e organização visual</option></select></label>
+      </div>
+      <label>Conteúdo / objetivo<input id="atopic" placeholder="Qual aprendizagem será trabalhada?"></label>
+      <label>Barreiras observadas e apoios necessários<textarea id="abarriers" placeholder="Descreva barreiras de acesso, comunicação, leitura, escrita, atenção, mobilidade ou participação. Não informe diagnóstico ou dados médicos."></textarea></label>
+      <label>Materiais e recursos disponíveis<textarea id="aresources" placeholder="Ex.: figuras, cartões, áudio, material concreto, leitor de tela, prancha de comunicação..."></textarea></label>
+      <div class="actions"><button class="btn" id="makeAdapt">Gerar proposta de atividade</button><button class="btn secondary" id="saveAdapt">Salvar material</button><button class="btn secondary" onclick="window.print()">Imprimir / PDF</button></div>
+      <div id="adaptOutput" class="output">A proposta adaptada aparecerá aqui.</div>
+      <div class="notice">Este recurso oferece sugestões pedagógicas gerais. Não realiza diagnóstico, não substitui o AEE, o PEI/PAEE quando aplicável, nem a avaliação individualizada da equipe escolar.</div>
+    </div>
   </section>
 
-  <section class="panel" id="relatorios">
-   <div class="welcome"><div><div class="eyebrow">MÓDULO 04</div><h2>Relatório de desempenho</h2><p>Registre evidências concretas e descreva o percurso de aprendizagem com respeito.</p></div></div>
-   <div class="notice">Use nome abreviado ou código do estudante sempre que possível. Não registre diagnósticos, laudos ou dados sensíveis que não sejam necessários. Este protótipo não envia informações a servidores.</div>
-   <div class="card"><div class="form-grid">
-    <div class="field"><label for="aluno">Estudante (nome abreviado ou código)</label><input id="aluno" placeholder="Ex.: Estudante A-01"></div>
-    <div class="field"><label for="turma">Turma/ano</label><input id="turma" placeholder="Ex.: 7º ano B"></div>
-    <div class="field"><label for="periodoR">Período observado</label><input id="periodoR" placeholder="Ex.: 1º bimestre"></div>
-    <div class="field"><label for="habilidadeR">Objetivo/habilidade avaliada</label><input id="habilidadeR" placeholder="Ex.: resolver problemas aditivos"></div>
-    <div class="field full"><label for="evidencias">Evidências observadas (situações, produções, datas)</label><textarea id="evidencias" placeholder="Descreva o que o estudante realizou, com quais apoios e em que contexto."></textarea></div>
-    <div class="field"><label for="dominio">Nível de domínio observado</label><select id="dominio"><option>Em desenvolvimento</option><option>Com apoio frequente</option><option>Com autonomia parcial</option><option>Com autonomia</option></select></div>
-    <div class="field"><label for="participacao">Participação</label><select id="participacao"><option>Variável conforme a proposta</option><option>Participação frequente</option><option>Participação com mediação</option><option>Participação pontual</option></select></div>
-    <div class="field full"><label for="avancos">Avanços identificados</label><textarea id="avancos" placeholder="Quais progressos foram observados?"></textarea></div>
-    <div class="field full"><label for="desafios">Pontos de atenção / barreiras ainda presentes</label><textarea id="desafios" placeholder="Descreva aspectos da tarefa ou do ambiente que dificultam a participação."></textarea></div>
-    <div class="field full"><label for="estrategias">Estratégias já utilizadas e resposta do estudante</label><textarea id="estrategias" placeholder="O que foi tentado? O que ajudou?"></textarea></div>
-    <div class="field full"><label for="proximos">Recomendações e próximos passos</label><textarea id="proximos" placeholder="Ações pedagógicas, recursos e acompanhamento."></textarea></div>
-   </div><div class="actions"><button class="btn" onclick="makeReport()">Gerar relatório descritivo</button><button class="btn secondary" onclick="clearFields('relatorios')">Limpar</button></div></div>
-   <div class="output" id="reportOut"><h3>Relatório descritivo — confira antes de compartilhar</h3><pre id="reportText"></pre><div class="out-actions"><button class="btn small" onclick="copyOut('reportText')">Copiar texto</button><button class="btn secondary small" onclick="window.print()">Imprimir / salvar PDF</button></div></div>
+  <section class="view" id="report">
+    <div class="panel">
+      <h2>📊 Relatório de desempenho do estudante</h2>
+      <p class="muted">Registre resultados de avaliações e gere uma síntese para apoiar a tomada de decisão pedagógica.</p>
+      <div class="row">
+        <label>Identificação (opcional)<input id="rstudent" placeholder="Use código ou iniciais para preservar a privacidade"></label>
+        <label>Etapa / série<select id="rgrade"></select></label>
+        <label>Componente curricular<select id="rsubject"></select></label>
+        <label>Período<input id="rperiod" placeholder="Ex.: 1º trimestre / 2026"></label>
+      </div>
+      <div class="row">
+        <label>Nota / pontuação obtida<input type="number" id="rscore" min="0" step="0.1" placeholder="Ex.: 7,5"></label>
+        <label>Nota máxima<input type="number" id="rmax" min="0.1" step="0.1" value="10"></label>
+        <label>Frequência (%)<input type="number" id="rattendance" min="0" max="100" placeholder="Opcional"></label>
+      </div>
+      <label>Aprendizagens consolidadas<textarea id="rstrengths" placeholder="Quais habilidades ou conhecimentos demonstrou?"></textarea></label>
+      <label>Pontos que precisam de retomada<textarea id="rneeds" placeholder="Quais conteúdos ou habilidades precisam de reforço?"></textarea></label>
+      <label>Intervenções pedagógicas realizadas / propostas<textarea id="ractions" placeholder="Ex.: retomada, atividade diferenciada, tutoria entre pares, recuperação contínua..."></textarea></label>
+      <div class="actions"><button class="btn" id="makeReport">Gerar relatório</button><button class="btn teal" id="saveReport">Salvar registro</button><button class="btn secondary" onclick="window.print()">Imprimir / PDF</button></div>
+      <div id="reportOutput" class="output">A síntese de desempenho aparecerá aqui.</div>
+      <h3>Registros salvos neste aparelho</h3><div id="reportList" class="list"></div>
+    </div>
   </section>
 
-  <section class="panel" id="biblioteca">
-   <div class="welcome"><div><div class="eyebrow">MÓDULO 05</div><h2>Biblioteca e fontes</h2><p>Referências curriculares e materiais que poderão ser incorporados à biblioteca.</p></div></div>
-   <div class="card"><h3 class="section-title">Documento normativo principal</h3><p><b>Base Nacional Comum Curricular (BNCC)</b> — documento oficial do Ministério da Educação.</p><span class="tag">Referência oficial indicada</span> <a href="https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf" target="_blank" rel="noopener">Abrir BNCC em PDF ↗</a><p class="hint">Os códigos de habilidades devem ser conferidos no documento oficial e na organização curricular da rede de ensino.</p></div>
-   <div class="card" style="margin-top:16px"><h3 class="section-title">Documentos enviados por links do Google Drive</h3><p class="hint">Os links foram informados pelo solicitante. O conteúdo desses arquivos ainda não foi importado nem validado neste protótipo. Não presumimos seus títulos ou conteúdos.</p>
-   <table class="table"><thead><tr><th>Fonte</th><th>Identificador</th><th>Status</th><th>Ação</th></tr></thead><tbody id="sources"></tbody></table>
-   <div class="notice">Para usar esses materiais como base efetiva, baixe os arquivos do Drive e faça o upload aqui. Se o compartilhamento exigir login ou autorização, o professor/administrador deverá disponibilizar os arquivos.</div>
-   <div class="card" style="margin-top:16px">
-    <h3 class="section-title">Materiais de estudo do ENCCEJA — INEP</h3>
-    <p class="hint">Coleção de livros do estudante para apoiar consultas, planejamento, elaboração de atividades e avaliações. Os links abrem os PDFs publicados no portal oficial do INEP.</p>
-    <table class="table">
-     <thead><tr><th>Área / material</th><th>Etapa</th><th>Acesso</th></tr></thead>
-     <tbody>
-      <tr><td>Matemática</td><td>Ensino Fundamental</td><td><a href="https://download.inep.gov.br/educacao_basica/encceja/material_estudo/livro_estudante/matematica_ens_fund.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></td></tr>
-      <tr><td>Ciências</td><td>Ensino Fundamental</td><td><a href="https://download.inep.gov.br/educacao_basica/encceja/material_estudo/livro_estudante/ciencias_fund.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></td></tr>
-      <tr><td>História e Geografia</td><td>Ensino Fundamental</td><td><a href="https://download.inep.gov.br/educacao_basica/encceja/material_estudo/livro_estudante/historia_e_geografia.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></td></tr>
-      <tr><td>Língua Portuguesa</td><td>Ensino Fundamental</td><td><a href="https://download.inep.gov.br/educacao_basica/encceja/material_estudo/livro_estudante/lingua_portuguesa.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></td></tr>
-      <tr><td>Ciências da Natureza</td><td>Ensino Médio</td><td><a href="https://download.inep.gov.br/educacao_basica/encceja/material_estudo/livro_estudante/ciencias_naturais_em_br.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></td></tr>
-      <tr><td>Ciências Humanas</td><td>Ensino Médio</td><td><a href="https://download.inep.gov.br/educacao_basica/encceja/material_estudo/livro_estudante/ciencias_humanas_em_br.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></td></tr>
-      <tr><td>Linguagens, Códigos e suas Tecnologias</td><td>Ensino Médio</td><td><a href="https://download.inep.gov.br/educacao_basica/encceja/material_estudo/livro_estudante/linguagens_codigos_em_br.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></td></tr>
-      <tr><td>Matemática e suas Tecnologias</td><td>Ensino Médio</td><td><a href="https://download.inep.gov.br/educacao_basica/encceja/material_estudo/livro_estudante/encceja_matematica_ens_medio.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></td></tr>
-     </tbody>
-    </table>
-    <div class="notice good">Os materiais do ENCCEJA foram adicionados como fontes de consulta. A inclusão dos links não significa que o conteúdo integral dos PDFs já foi extraído ou indexado pelos geradores. Use os documentos como referência e confira a adequação à etapa e ao currículo da turma.</div>
-   </div>
-   <div class="field"><label for="upload">Adicionar documento (PDF, DOCX, TXT)</label><input id="upload" type="file" accept=".pdf,.doc,.docx,.txt" multiple></div><p id="uploadMsg" class="hint" aria-live="polite">O protótipo registra apenas os nomes dos arquivos selecionados nesta sessão; não extrai o conteúdo nem o envia.</p></div>
+  <section class="view" id="classes">
+    <div class="panel">
+      <h2>🏫 Cadastro e organização de turmas</h2>
+      <div class="row">
+        <label>Escola<input id="cschool" placeholder="Nome da escola"></label>
+        <label>Etapa / série<select id="cgrade"></select></label>
+        <label>Componente curricular<select id="csubject"></select></label>
+        <label>Turno<select id="cshift"><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Integral</option></select></label>
+      </div>
+      <label>Identificação da turma<input id="cname" placeholder="Ex.: 8º ano A"></label>
+      <div class="actions"><button class="btn" id="addClass">Cadastrar turma</button></div>
+      <h3>Turmas cadastradas</h3><div id="classList" class="list"></div>
+    </div>
   </section>
 
-  <section class="panel" id="config">
-   <div class="welcome"><div><div class="eyebrow">MÓDULO 06</div><h2>Orientações e responsabilidade</h2><p>Como usar o PROFESSOR NOTA 10 com segurança e intencionalidade pedagógica.</p></div></div>
-   <div class="card"><h3 class="section-title">Roteiro rápido de uso</h3><ol><li>Escolha o módulo adequado à sua necessidade.</li><li>Preencha os campos com informações curriculares e pedagógicas.</li><li>Gere a proposta e revise o conteúdo, as habilidades e a linguagem.</li><li>Personalize conforme a turma, o contexto e as evidências observadas.</li><li>Copie ou imprima/salve em PDF para continuar seu trabalho.</li></ol><h3 class="section-title" style="margin-top:25px">Limites desta versão</h3><ul><li>Protótipo local com modelos de texto; não há integração com serviço externo de IA.</li><li>As sugestões geradas precisam de revisão docente e validação curricular.</li><li>Os arquivos do Drive ainda não foram lidos; seus conteúdos não foram incorporados.</li><li>Não há conta, banco de dados, sincronização ou armazenamento permanente.</li><li>Não substitui avaliação profissional, PEI, AEE, decisões do professor ou equipe multiprofissional.</li></ul><h3 class="section-title" style="margin-top:25px">Privacidade e LGPD</h3><p>Evite inserir dados pessoais e sensíveis desnecessários. Utilize identificadores minimizados, restrinja o acesso aos relatórios e observe as políticas da instituição e a legislação vigente, incluindo a LGPD.</p><div class="notice good">A plataforma é uma ferramenta de apoio. O professor e a equipe escolar permanecem responsáveis pela seleção, validação e aplicação das estratégias pedagógicas.</div><button class="btn secondary" onclick="resetDemo()">Limpar dados desta sessão</button></div>
+  <section class="view" id="curriculum">
+    <div class="panel">
+      <h2>📖 Banco Curricular — BNCC + SEEDUC-RJ</h2>
+      <p>Consulte os documentos curriculares indicados para apoiar o planejamento, a avaliação e a reflexão sobre a prática pedagógica.</p>
+      <div class="info"><b>Referência SEEDUC-RJ:</b> a página oficial descreve os objetos de conhecimento do Ensino Fundamental — Anos Finais e do Ensino Médio, organizados trimestralmente e articulados às competências e habilidades da BNCC e ao complemento BNCC da Computação. Os PDFs são abertos em sua fonte oficial no Google Drive.</div>
+      <div class="row">
+        <label>Filtrar por etapa<select id="currStage"><option value="all">Todas as etapas</option><option value="ef">Ensino Fundamental — Anos Finais</option><option value="em">Ensino Médio</option></select></label>
+        <label>Buscar componente<input id="currSearch" placeholder="Digite disciplina ou componente"></label>
+      </div>
+      <div id="curriculumList" class="grid"></div>
+      <h3>Outras referências oficiais</h3>
+      <div class="list">
+        <div class="item"><strong>Portal Currículos SEEDUC-RJ</strong><p class="small muted">Página central com orientações e documentos por componente curricular.</p><a href="https://sites.google.com/educa.rj.gov.br/ementas2024/orienta%C3%A7%C3%B5es-curriculares/curr%C3%ADculos-seeduc-rj" target="_blank" rel="noopener">Abrir portal oficial ↗</a></div>
+        <div class="item"><strong>Ensino Fundamental — SEEDUC-RJ</strong><p class="small muted">Orientações curriculares, documentos e materiais dos anos finais.</p><a href="https://sites.google.com/educa.rj.gov.br/ementas2024/ensino-fundamental" target="_blank" rel="noopener">Consultar documentos ↗</a></div>
+        <div class="item"><strong>BNCC — Educação Infantil e Ensino Fundamental</strong><p class="small muted">Documento nacional de referência curricular.</p><a href="https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf" target="_blank" rel="noopener">Abrir PDF da BNCC ↗</a></div>
+        <div class="item"><strong>Currículo Referencial do Estado do Rio de Janeiro — Ensino Médio</strong><p class="small muted">Documento de referência estadual para a etapa do Ensino Médio.</p><a href="https://novoensinomedio.educacao.rj.gov.br/pdfs/curriculo.pdf" target="_blank" rel="noopener">Abrir currículo referencial ↗</a></div>
+      </div>
+      <h3>Atalhos de seção enviados pelo criador</h3>
+      <p class="small muted">Os dez endereços abaixo apontam para trechos da página de currículos SEEDUC-RJ que foram compartilhados para este projeto.</p>
+      <div class="grid" id="anchorLinks"></div>
+      <div class="notice">Os documentos oficiais permanecem hospedados nas páginas e no Google Drive da SEEDUC-RJ. Esta versão organiza os acessos; não copia nem altera os PDFs originais e ainda não importa automaticamente todo o conteúdo dos arquivos para uma base pesquisável interna.</div>
+    </div>
   </section>
- </div><footer>PROFESSOR NOTA 10 · Protótipo demonstrativo · Conteúdos gerados devem ser revisados pelo profissional responsável.</footer>
-</main></div>
+
+  <section class="view" id="saved">
+    <div class="panel">
+      <h2>🗂️ Meus materiais</h2>
+      <p class="muted">Planejamentos, avaliações e atividades salvos localmente neste navegador.</p>
+      <div id="materialsList" class="list"></div>
+      <div class="actions"><button class="btn secondary" id="exportData">Exportar meus dados (JSON)</button><button class="btn danger" id="clearData">Apagar dados deste navegador</button></div>
+      <div class="notice">Os dados não são sincronizados entre aparelhos nem enviados para um servidor. Faça uma exportação de segurança antes de limpar o navegador.</div>
+    </div>
+  </section>
+</main>
+<footer><div>PROFESSOR COMPLETO</div><strong>CRIADO POR PROFESSOR ALTAIR DE JESUS</strong><div class="small">Ferramenta gratuita de apoio pedagógico • Consulte sempre os documentos oficiais e as orientações da sua rede.</div></footer>
+
 <script>
-const pages={inicio:"Visão geral",planejamento:"Planejamento pedagógico",provas:"Provas e simulados",adaptadas:"Atividades adaptadas",relatorios:"Relatórios de desempenho",biblioteca:"Biblioteca e fontes",config:"Orientações"};
-function go(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=pages[id];window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-function v(id){return document.getElementById(id).value.trim()}
-function show(out,text,content){document.getElementById(text).textContent=content;document.getElementById(out).style.display='block';document.getElementById(out).scrollIntoView({behavior:'smooth',block:'start'});}
-function makePlan(){let s=`PLANEJAMENTO PEDAGÓGICO\\n\\nEtapa: ${v('etapa')}\\nAno/série: ${v('ano')||'A preencher'}\\nComponente: ${v('disc')||'A preencher'}\\nDuração: ${v('periodo')||'A preencher'}\\nTema: ${v('tema')||'A preencher'}\\n\\nOBJETIVOS\\n${v('objetivos')||'Definir objetivos observáveis alinhados ao currículo.'}\\n\\nHABILIDADE BNCC (a validar)\\n${v('bncc')||'Pesquisar e confirmar no documento oficial da BNCC.'}\\n\\nRECURSOS\\n${v('recursos')||'Selecionar recursos acessíveis e adequados à turma.'}\\n\\nMETODOLOGIA E ETAPAS\\n${v('metodo')||'1. Mobilização dos conhecimentos prévios. 2. Exploração orientada do conteúdo. 3. Atividade prática. 4. Sistematização.'}\\n\\nAVALIAÇÃO E EVIDÊNCIAS\\n${v('avaliacao')||'Observar participação, produções e demonstrações de aprendizagem ao longo do processo.'}\\n\\nACESSIBILIDADE E INCLUSÃO\\n${v('inclusao')||'Identificar barreiras, oferecer diferentes formas de acesso e expressão e acompanhar a efetividade dos apoios.'}\\n\\nNOTA: proposta inicial gerada por modelo local. Conferir currículo da rede e adequar ao contexto da turma.`;show('planOut','planText',s)}
-function makeTest(){let n=Number(v('qtd')),fmt=v('tipos'),d=v('pdisc')||'Componente a definir',tema=v('ptema')||'Tema a definir';let qs=[];for(let i=1;i<=n;i++){let q=fmt==='Verdadeiro ou falso'?`${i}. Julgue a afirmação relacionada a ${tema}: [escreva uma afirmação verificável]. ( ) Verdadeiro ( ) Falso`:fmt==='Discursiva'?`${i}. Explique, com suas palavras, um conceito importante de ${tema} e apresente um exemplo.`:fmt==='Múltipla escolha'?`${i}. Sobre ${tema}, assinale a alternativa correta.\\nA) [alternativa]\\nB) [alternativa]\\nC) [alternativa]\\nD) [alternativa]`:`${i}. [Questão sobre ${tema} — definir contexto e comando].\\nResposta: ____________________`;qs.push(q)}
-let s=`${v('tipo').toUpperCase()} — ${d}\\nAno/série: ${v('pano')||'A preencher'}\\nTema: ${tema}\\nDificuldade: ${v('nivel')}\\nObjetivos/habilidades: ${v('habilidades')||'A definir'}\\n\\nINSTRUÇÕES\\nLeia cada questão com atenção. Responda de acordo com o que foi estudado.\\n\\nQUESTÕES-MODELO\\n${qs.join('\\n\\n')}\\n\\nGABARITO E CRITÉRIOS DE CORREÇÃO (preencher após revisão)\\n1. Resposta esperada: [preencher]. Critério: [indicar evidência de aprendizagem].\\n2. Resposta esperada: [preencher]. Critério: [indicar evidência de aprendizagem].\\n\\nAtenção: os itens acima são estruturas-modelo, não questões validadas. Complete alternativas, respostas e pontuação antes de aplicar.`;show('testOut','testText',s)}
-function makeAdapt(){let need=v('necessidade'),bar=v('barreira')||'Mapear a barreira específica antes de definir o apoio.',goal=v('objetivoA')||'Manter o objetivo curricular definido pelo professor.',pref=v('preferencias')||'Conversar com o estudante e observar estratégias que favorecem sua participação.';let tips={
-'Deficiência visual':'Disponibilizar texto digital compatível com leitor de tela, descrição textual de imagens, contraste ajustável e fonte ampliada conforme preferência. Braille pode ser providenciado por profissional/serviço habilitado quando pertinente.',
-'Deficiência auditiva / surdez':'Apresentar instruções por escrito, organizar apoio visual, garantir acesso linguístico e combinar recursos em Libras quando necessários e disponíveis.',
-'Deficiência física ou motora':'Oferecer formas alternativas de interação e resposta (oral, seleção, tecnologia assistiva), ajustar mobiliário e tempo conforme necessidade funcional.',
-'Deficiência intelectual':'Usar linguagem objetiva, instruções segmentadas, exemplos concretos, apoio visual e progressão de etapas sem retirar o objetivo central.',
-'TEA':'Oferecer previsibilidade, sequência visual, instruções explícitas e ajustes sensoriais individualizados; combinar mudanças com o estudante.',
-'Dislexia':'Adotar diagramação clara, fonte legível, bom espaçamento, instruções diretas e não penalizar ortografia quando ela não for o objetivo avaliado.',
-'TDAH':'Dividir a tarefa em blocos, explicitar etapas, oferecer pausas combinadas e reduzir distrações quando isso favorecer o foco.',
-'Deficiência múltipla':'Planejar apoios de forma articulada, considerando comunicação, mobilidade, acesso sensorial e participação; consultar estudante, família e equipe.',
-'Outra necessidade específica':'Identificar a barreira funcional no contexto e testar apoios com o estudante, acompanhando os resultados.',
-'Não informar / prefiro descrever a barreira':'Selecionar os recursos a partir da barreira observada e das estratégias que o estudante reconhece como úteis.'};
-let s=`PROPOSTA DE ATIVIDADE ACESSÍVEL\\n\\nObjetivo de aprendizagem: ${goal}\\nCondição/descrição informada: ${need}\\n\\nBARREIRA A CONSIDERAR\\n${bar}\\n\\nESTRATÉGIAS POSSÍVEIS\\n${tips[need]}\\n\\nPREFERÊNCIAS E POTENCIALIDADES\\n${pref}\\n\\nATIVIDADE / CONTEÚDO DE PARTIDA\\n${v('conteudoA')||'Descrever a tarefa curricular original.'}\\n\\nFORMA DE RESPOSTA\\n${v('formatoA')}\\nApoios disponíveis: ${v('apoioA')||'A confirmar com o estudante e a escola.'}\\n\\nSEQUÊNCIA SUGERIDA\\n1. Apresentar o objetivo e antecipar as etapas.\\n2. Disponibilizar instruções acessíveis no formato combinado.\\n3. Propor a tarefa preservando o objetivo curricular.\\n4. Permitir a forma de resposta acessível escolhida.\\n5. Registrar evidências e verificar se o apoio removeu a barreira.\\n\\nJUSTIFICATIVA PEDAGÓGICA\\nAs adaptações propostas buscam ampliar acesso, participação e expressão da aprendizagem, sem presumir capacidades a partir de diagnóstico nem reduzir automaticamente a expectativa curricular. Validar com o estudante e a equipe escolar.`;show('adaptOut','adaptText',s)}
-function makeReport(){let s=`RELATÓRIO DESCRITIVO DE DESEMPENHO\\n\\nEstudante: ${v('aluno')||'Identificação minimizada a preencher'}\\nTurma/ano: ${v('turma')||'A preencher'}\\nPeríodo: ${v('periodoR')||'A preencher'}\\nObjetivo/habilidade: ${v('habilidadeR')||'A preencher'}\\nNível de domínio observado: ${v('dominio')}\\nParticipação: ${v('participacao')}\\n\\nEVIDÊNCIAS OBSERVADAS\\n${v('evidencias')||'Registrar produções, situações e datas observáveis.'}\\n\\nAVANÇOS IDENTIFICADOS\\n${v('avancos')||'A preencher com base nas evidências.'}\\n\\nBARREIRAS / PONTOS DE ATENÇÃO\\n${v('desafios')||'Descrever aspectos do contexto ou da tarefa que ainda exigem apoio.'}\\n\\nESTRATÉGIAS UTILIZADAS E RESPOSTA\\n${v('estrategias')||'Registrar estratégias testadas e seus efeitos.'}\\n\\nRECOMENDAÇÕES E PRÓXIMOS PASSOS\\n${v('proximos')||'Definir ações pedagógicas, responsáveis e momento de acompanhamento.'}\\n\\nSÍNTESE\\nNo período descrito, o acompanhamento deve considerar as evidências apresentadas, os apoios oferecidos e as oportunidades de participação. Recomenda-se manter o registro contínuo e reavaliar as estratégias conforme a resposta do estudante.\\n\\nDocumento de apoio pedagógico. Revisar, complementar e validar antes de compartilhar.`;show('reportOut','reportText',s)}
-function copyOut(id){let t=document.getElementById(id).textContent;navigator.clipboard?.writeText(t).then(()=>alert('Texto copiado.')).catch(()=>alert('Selecione e copie o texto manualmente.'))}
-function clearFields(id){document.querySelectorAll('#'+id+' input,#'+id+' textarea').forEach(x=>x.value='');document.querySelectorAll('#'+id+' select').forEach(x=>x.selectedIndex=0);document.querySelectorAll('#'+id+' .output').forEach(x=>x.style.display='none')}
-function resetDemo(){if(confirm('Limpar os dados preenchidos nesta sessão?')){document.querySelectorAll('input,textarea').forEach(x=>{if(x.type!=='file')x.value=''});document.querySelectorAll('.output').forEach(x=>x.style.display='none');alert('Dados desta sessão limpos.')}} 
-const ids=['1AGpugaZPJ0jtg6qUoJd5xSUGZj92WOo_','1wQllQAXMo-Qy0zc00-SuxCiiJptK7dvl','1nEJE_nhYUacnAOymrGidXrPE6oqg6EvU','1Ttz_myu0tNRiGV2cWH2KD9ZcaTl2fRFr','1vPcvmGhrtE9W5dUvyCUA7qzKGjVSPKMO','1ICTcaAjeiL8eqKM6KUYXG18lao4lNbtJ','1AeSE4KAoJaXMoykXMncIXSlbmqvSEU37','1GypLhnLxC4SnDjVTTRoo0mSOmDfWyQ-b','1h1E59bSpnP7JF6hmZtFeiPrPAa2nQPlS','12XLwZ2OAu_ZYwotopw0396CwIf6ANCbD','1_QSAYFAbJ3G5RIvUnSlYnc0WSYEyU_J9'];
-document.getElementById('sources').innerHTML=ids.map((id,i)=>`<tr><td>Documento ${i+1}</td><td class="source">${id}</td><td><span class="status">Pendente de leitura</span></td><td><a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">Abrir ↗</a></td></tr>`).join('');
-document.getElementById('upload').addEventListener('change',e=>{let names=[...e.target.files].map(f=>f.name);document.getElementById('uploadMsg').textContent=names.length?'Selecionados nesta sessão: '+names.join(', ')+'. O conteúdo ainda não foi importado.':'Nenhum arquivo selecionado.'});
-</script></body></html>
+const grades=['6º ano','7º ano','8º ano','9º ano','1ª série do Ensino Médio','2ª série do Ensino Médio','3ª série do Ensino Médio'];
+const subjects=['Língua Portuguesa','Matemática','Ciências','Biologia','Filosofia','Sociologia','Geografia','Língua Inglesa','Química','Física','História','Educação Física','Arte','Ensino Religioso','Computação'];
+const curriculum=[
+ {name:'Língua Portuguesa',stage:'ef em',file:'CURRICULO_RJ_LINGUA_PORTUGUESA_EFAF E EM (1).pdf',url:'https://drive.google.com/file/d/1AGpugaZPJ0jtg6qUoJd5xSUGZj92WOo_/view?usp=drive_link',desc:'Documento curricular para Anos Finais do EF e Ensino Médio.'},
+ {name:'Matemática',stage:'ef em',file:'CURRICULO_RJ_MATEMATICA_EFAF E EM (1).pdf',url:'https://drive.google.com/file/d/1vPcvmGhrtE9W5dUvyCUA7qzKGjVSPKMO/view?usp=drive_link',desc:'Documento curricular para Anos Finais do EF e Ensino Médio.'},
+ {name:'Biologia',stage:'em',file:'CURRICULO_RJ_BIOLOGIA_EFAF E EM (1).pdf',url:'https://drive.google.com/file/d/1GypLhnLxC4SnDjVTTRoo0mSOmDfWyQ-b/view?usp=drive_link',desc:'Documento de referência do componente curricular.'},
+ {name:'Filosofia e Sociologia',stage:'em',file:'CURRICULO_RJ_FILOSOFIA_SOCIOLOGIA_EM (1).pdf',url:'https://drive.google.com/file/d/1wQllQAXMo-Qy0zc00-SuxCiiJptK7dvl/view?usp=drive_link',desc:'Documento de referência para Filosofia e Sociologia no Ensino Médio.'},
+ {name:'Geografia',stage:'ef em',file:'CURRICULO_RJ_GEOGRAFIA_EFAF E EM (1).pdf',url:'https://drive.google.com/file/d/1ICTcaAjeiL8eqKM6KUYXG18lao4lNbtJ/view?usp=drive_link',desc:'Documento curricular para Anos Finais do EF e Ensino Médio.'},
+ {name:'Língua Inglesa',stage:'ef em',file:'CURRICULO_RJ_INGLES_EFAF E EM (1).pdf',url:'https://drive.google.com/file/d/1h1E59bSpnP7JF6hmZtFeiPrPAa2nQPlS/view?usp=drive_link',desc:'Documento curricular para Anos Finais do EF e Ensino Médio.'},
+ {name:'Química e Física',stage:'em',file:'CURRICULO_RJ_QUIMICA_FISICA_EM (1).pdf',url:'https://drive.google.com/file/d/1nEJE_nhYUacnAOymrGidXrPE6oqg6EvU/view?usp=drive_link',desc:'Documento de referência para Química e Física no Ensino Médio.'},
+ {name:'História',stage:'ef em',file:'CURRICULO_RJ_HISTORIA_EFAF E EM (1).pdf',url:'https://drive.google.com/file/d/1AeSE4KAoJaXMoykXMncIXSlbmqvSEU37/view?usp=drive_link',desc:'Documento curricular para Anos Finais do EF e Ensino Médio.'},
+ {name:'Educação Física',stage:'ef em',file:'CURRICULO_RJ_EDUCACAO FISICA_EFAF E EM (1).pdf',url:'https://drive.google.com/file/d/12XLwZ2OAu_ZYwotopw0396CwIf6ANCbD/view?usp=drive_link',desc:'Documento curricular para Anos Finais do EF e Ensino Médio.'},
+ {name:'Arte',stage:'ef em',file:'CURRICULO_RJ_ARTE_EFAF E EM (1).pdf',url:'https://drive.google.com/file/d/1Ttz_myu0tNRiGV2cWH2KD9ZcaTl2fRFr/view?usp=sharing',desc:'Documento curricular para Anos Finais do EF e Ensino Médio.'},
+ {name:'Ensino Religioso',stage:'em',file:'CURRICULO_RJ_ENSINO RELIGIOSO_EM.pdf',url:'https://drive.google.com/file/d/1_QSAYFAbJ3G5RIvUnSlYnc0WSYEyU_J9/view?usp=drive_link',desc:'Documento de referência do componente no Ensino Médio.'}
+];
+const anchors=['h.b9yz1erpxw95','h.i0dx8aj59ud','h.nnrww5zalc79','h.d8b0v6zbh3pj','h.lh96o58htg2f','h.15c24i7ejpb8','h.y7twk9bo2lrh','h.i0xxe62czn8p','h.6lf55eix3eoo','h.yqbz9zq0l34i'];
+const basePortal='https://sites.google.com/educa.rj.gov.br/ementas2024/orienta%C3%A7%C3%B5es-curriculares/curr%C3%ADculos-seeduc-rj';
+const $=id=>document.getElementById(id);
+const get=(k,def=[])=>{try{return JSON.parse(localStorage.getItem('pc_'+k))??def}catch(e){return def}};
+const put=(k,v)=>localStorage.setItem('pc_'+k,JSON.stringify(v));
+function fillSelect(id,items){$(id).innerHTML=items.map(x=>`<option>${x}</option>`).join('')}
+['pgrade','egrade','agrade','rgrade','cgrade'].forEach(id=>fillSelect(id,grades));
+['psubject','esubject','asubject','rsubject','csubject'].forEach(id=>fillSelect(id,subjects));
+function show(view){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===view));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});refresh()}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.open)));
+function saveMaterial(type,title,content){let arr=get('materials');arr.unshift({id:Date.now(),type,title,content,date:new Date().toLocaleString('pt-BR')});put('materials',arr);refresh();alert('Material salvo neste navegador.')}
+let planText='';
+$('makePlan').onclick=()=>{
+ const topic=$('ptopic').value.trim();if(!topic){alert('Informe o conteúdo ou objeto de conhecimento.');return}
+ planText=`PROFESSOR COMPLETO — ${$('ptype').value.toUpperCase()}\nEtapa: ${$('pgrade').value}\nComponente: ${$('psubject').value}\nPeríodo: ${$('pperiod').value}\nConteúdo / objeto de conhecimento: ${topic}\n\nOBJETIVO / HABILIDADE\n${$('pobjective').value||'Definir com base no documento curricular oficial selecionado.'}\n\nETAPAS DIDÁTICAS\n1. Acolhida e ativação dos conhecimentos prévios (5–10 min).\n2. Apresentação do objetivo e contextualização do conteúdo.\n3. Desenvolvimento: explicação dialogada, investigação, leitura ou resolução orientada.\n4. Prática dos estudantes: atividade individual, em dupla ou grupo.\n5. Sistematização: síntese coletiva e registro das aprendizagens.\n6. Avaliação formativa: observação, perguntas, produção ou atividade de saída.\n\nRECURSOS E OBSERVAÇÕES\n${$('pnotes').value||'Selecionar recursos acessíveis e adequados à turma.'}\n\nACOMPANHAMENTO E RECOMPOSIÇÃO\nIdentificar evidências de aprendizagem, registrar dificuldades e planejar retomadas ou aprofundamentos.\n\nObservação: estrutura inicial para revisão docente; validar habilidades, objetos de conhecimento e calendário no currículo oficial da rede.`;
+ $('planOutput').textContent=planText;
+};
+$('savePlan').onclick=()=>{if(!planText){$('makePlan').click();if(!planText)return}saveMaterial('Planejamento',$('ptopic').value,planText)};
+let questions=[];
+function renderQuestions(){ $('questionList').innerHTML=questions.length?questions.map((q,i)=>`<div class="item"><div class="row"><label>Questão ${i+1}<textarea data-q="${i}" data-field="text">${esc(q.text)}</textarea></label><label>Resposta / gabarito<textarea data-q="${i}" data-field="answer">${esc(q.answer)}</textarea></label></div><button class="btn danger smallbtn" data-remove="${i}">Remover questão</button></div>`).join(''):'<div class="empty">Adicione as questões que farão parte da avaliação.</div>';
+ document.querySelectorAll('[data-q]').forEach(el=>el.oninput=()=>questions[+el.dataset.q][el.dataset.field]=el.value);
+ document.querySelectorAll('[data-remove]').forEach(el=>el.onclick=()=>{questions.splice(+el.dataset.remove,1);renderQuestions()});
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('addQuestion').onclick=()=>{questions.push({text:'',answer:''});renderQuestions()};
+let assessmentText='';
+$('makeAssessment').onclick=()=>{
+ const count=Math.max(1,Math.min(40,+$('ecount').value||1));
+ assessmentText=`${$('etype').value.toUpperCase()}\nComponente: ${$('esubject').value} | Etapa: ${$('egrade').value}\nNome: __________________________________________ Data: ____/____/______\n\nCONTEÚDOS\n${$('etopics').value}\n\nORIENTAÇÕES\n${$('einstructions').value||'Leia atentamente cada questão e revise suas respostas.'}\n\nQUESTÕES\n${Array.from({length:count},(_,i)=>`${i+1}. ${questions[i]?.text||'[Inserir enunciado da questão]'}\n\n`).join('')}\n\nGABARITO / CRITÉRIOS DO PROFESSOR\n${questions.map((q,i)=>q.answer?`${i+1}. ${q.answer}`:'').filter(Boolean).join('\n')||'Preencher após revisar a avaliação.'}\n\nA avaliação deve estar alinhada aos objetivos e habilidades trabalhados em aula.`;
+ $('assessmentOutput').textContent=assessmentText;
+};
+$('saveAssessment').onclick=()=>{if(!assessmentText){$('makeAssessment').click()}saveMaterial('Avaliação',$('etopics').value||'Prova / simulado',assessmentText)};
+let adaptText='';
+$('makeAdapt').onclick=()=>{
+ const topic=$('atopic').value.trim();if(!topic){alert('Informe o conteúdo ou objetivo.');return}
+ adaptText=`PROPOSTA DE ATIVIDADE ACESSÍVEL\nEtapa: ${$('agrade').value}\nComponente: ${$('asubject').value}\nObjetivo / conteúdo: ${topic}\nApoio selecionado: ${$('astrategy').value}\n\nBARREIRAS E APOIOS CONSIDERADOS\n${$('abarriers').value||'Observar barreiras de acesso e participação antes de definir a adaptação.'}\n\nRECURSOS\n${$('aresources').value||'Selecionar recursos acessíveis conforme a necessidade do estudante.'}\n\nPROPOSTA EM ETAPAS\n1. Apresentar o objetivo com linguagem direta e antecipar a sequência da atividade.\n2. Modelar um exemplo resolvido ou demonstrar como iniciar.\n3. Oferecer o conteúdo em partes curtas, com apoio visual, auditivo ou concreto conforme selecionado.\n4. Permitir tempo adequado, pausas e forma alternativa de resposta quando necessário.\n5. Verificar compreensão durante a realização e oferecer pistas graduais.\n6. Encerrar com uma síntese e registrar evidências da aprendizagem.\n\nACESSIBILIDADE E AVALIAÇÃO\nManter o foco no objetivo curricular; variar o meio de acesso e a forma de resposta. Registrar o apoio que funcionou e o que precisa ser revisto com a equipe pedagógica.\n\nImportante: proposta geral, a ser individualizada pela equipe escolar. Não substitui avaliação especializada nem plano educacional individual quando aplicável.`;
+ $('adaptOutput').textContent=adaptText;
+};
+$('saveAdapt').onclick=()=>{if(!adaptText){$('makeAdapt').click();if(!adaptText)return}saveMaterial('Atividade adaptada',$('atopic').value,adaptText)};
+let reportText='';
+function reportCalc(){let score=Number($('rscore').value),max=Number($('rmax').value)||10;return max>0?Math.max(0,Math.min(100,score/max*100)):0}
+$('makeReport').onclick=()=>{
+ const pct=reportCalc(),score=Number($('rscore').value),max=Number($('rmax').value)||10;
+ if($('rscore').value===''||score<0||score>max){alert('Informe uma pontuação válida, dentro da nota máxima.');return}
+ const status=pct>=70?'Desempenho satisfatório no critério quantitativo registrado.':pct>=50?'Desempenho em desenvolvimento; recomenda-se acompanhamento e retomada dos pontos prioritários.':'Necessita de intervenção pedagógica planejada e acompanhamento próximo.';
+ reportText=`RELATÓRIO PEDAGÓGICO DE DESEMPENHO\nEstudante / código: ${$('rstudent').value||'Não informado'}\nEtapa: ${$('rgrade').value}\nComponente: ${$('rsubject').value}\nPeríodo: ${$('rperiod').value||'Não informado'}\nResultado: ${score}/${max} (${pct.toFixed(1).replace('.',',')}%)\nFrequência: ${$('rattendance').value?$('rattendance').value+'%':'Não informada'}\n\nSÍNTESE INICIAL\n${status}\n\nAPRENDIZAGENS CONSOLIDADAS\n${$('rstrengths').value||'A preencher com evidências observadas.'}\n\nPONTOS PARA RETOMADA\n${$('rneeds').value||'A preencher após análise das atividades e habilidades.'}\n\nINTERVENÇÕES PEDAGÓGICAS\n${$('ractions').value||'Definir ações de retomada, apoio e acompanhamento.'}\n\nPRÓXIMOS PASSOS\n1. Selecionar habilidades prioritárias a partir do currículo.\n2. Propor atividade de recomposição e acompanhar a resposta do estudante.\n3. Registrar nova evidência de aprendizagem e revisar as estratégias.\n\nNota: a faixa percentual é apenas um indicador auxiliar. A análise pedagógica deve considerar evidências qualitativas, contexto, progresso individual e critérios da escola.`;
+ $('reportOutput').textContent=reportText;
+};
+$('saveReport').onclick=()=>{if(!reportText){$('makeReport').click();if(!reportText)return}let arr=get('reports');arr.unshift({id:Date.now(),title:$('rstudent').value||'Estudante sem identificação',date:new Date().toLocaleString('pt-BR'),content:reportText});put('reports',arr);refresh();alert('Registro salvo neste navegador.')};
+$('addClass').onclick=()=>{const name=$('cname').value.trim();if(!name){alert('Informe a identificação da turma.');return}let arr=get('classes');arr.push({id:Date.now(),school:$('cschool').value,grade:$('cgrade').value,subject:$('csubject').value,shift:$('cshift').value,name});put('classes',arr);$('cname').value='';refresh()};
+function renderCurriculum(){let stage=$('currStage').value,term=$('currSearch').value.toLowerCase();$('curriculumList').innerHTML=curriculum.filter(c=>(stage==='all'||c.stage.includes(stage))&&c.name.toLowerCase().includes(term)).map(c=>`<div class="subject-card"><span class="tag">${c.stage.includes('ef')?'Anos Finais EF':''}${c.stage.includes('ef')&&c.stage.includes('em')?' + ':''}${c.stage.includes('em')?'Ensino Médio':''}</span><h3>${c.name}</h3><p>${c.desc}</p><a class="btn secondary smallbtn" href="${c.url}" target="_blank" rel="noopener">Abrir documento ↗</a></div>`).join('')||'<div class="empty">Nenhum componente encontrado.</div>'}
+$('currStage').onchange=renderCurriculum;$('currSearch').oninput=renderCurriculum;
+$('anchorLinks').innerHTML=anchors.map((a,i)=>`<a class="tile" href="${basePortal}#${a}" target="_blank" rel="noopener"><strong>Atalho curricular ${i+1} ↗</strong><span>Abrir seção indicada no portal SEEDUC-RJ</span></a>`).join('');
+function refresh(){
+ const classes=get('classes'),materials=get('materials'),reports=get('reports');
+ $('kClasses').textContent=classes.length;$('kMaterials').textContent=materials.length;$('kReports').textContent=reports.length;
+ $('classList').innerHTML=classes.length?classes.map(c=>`<div class="item"><strong>${esc(c.name)}</strong><div class="small muted">${esc(c.school)} • ${esc(c.grade)} • ${esc(c.subject)} • ${esc(c.shift)}</div><button class="btn danger smallbtn" data-delclass="${c.id}">Excluir</button></div>`).join(''):'<div class="empty">Nenhuma turma cadastrada.</div>';
+ document.querySelectorAll('[data-delclass]').forEach(b=>b.onclick=()=>{put('classes',get('classes').filter(x=>x.id!==+b.dataset.delclass));refresh()});
+ $('materialsList').innerHTML=materials.length?materials.map(m=>`<div class="item"><strong>${esc(m.title||m.type)}</strong><div class="small muted">${esc(m.type)} • ${esc(m.date)}</div><details><summary>Ver conteúdo</summary><div class="output">${esc(m.content)}</div></details><button class="btn danger smallbtn" data-delmat="${m.id}">Excluir</button></div>`).join(''):'<div class="empty">Nenhum material salvo ainda.</div>';
+ document.querySelectorAll('[data-delmat]').forEach(b=>b.onclick=()=>{put('materials',get('materials').filter(x=>x.id!==+b.dataset.delmat));refresh()});
+ $('reportList').innerHTML=reports.length?reports.map(r=>`<div class="item"><strong>${esc(r.title)}</strong><div class="small muted">${esc(r.date)}</div><details><summary>Ver relatório</summary><div class="output">${esc(r.content)}</div></details></div>`).join(''):'<div class="empty">Nenhum registro salvo.</div>';
+ renderCurriculum();
+}
+$('exportData').onclick=()=>{const data={classes:get('classes'),materials:get('materials'),reports:get('reports'),exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='professor-completo-dados.json';a.click();URL.revokeObjectURL(a.href)};
+$('clearData').onclick=()=>{if(confirm('Apagar turmas, materiais e relatórios armazenados neste navegador? Esta ação não pode ser desfeita.')){['classes','materials','reports'].forEach(k=>localStorage.removeItem('pc_'+k));refresh()}};
+$('installHelp').onclick=()=>alert('No Chrome do celular: abra o site publicado, toque no menu ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”, se essa opção estiver disponível.');
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+refresh();
+</script>
+</body></html>

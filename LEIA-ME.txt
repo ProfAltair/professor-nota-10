@@ -1,0 +1,29 @@
+PROFESSOR COMPLETO — SITE RECRIADO
+Criado por Professor Altair de Jesus
+
+CONTEÚDO
+- index.html: site responsivo com Planejamento, Provas/Simulados, Inclusão/PCD, Relatórios de desempenho, Turmas, Banco Curricular e Meus Materiais.
+- manifest.webmanifest: metadados para instalação como aplicativo, quando suportada.
+- sw.js: cache básico para acesso posterior.
+- icon.svg: ícone do site.
+- supabase-schema.sql: esquema inicial opcional para uma futura implantação do banco Supabase; não está conectado nesta versão.
+
+PUBLICAÇÃO NO GITHUB PAGES
+1. Extraia este ZIP.
+2. Abra o repositório professor-completo no GitHub.
+3. Add file > Upload files.
+4. Entre na pasta professor-completo extraída e envie TODOS os arquivos diretamente para a raiz do repositório.
+5. Confirme substituição do index.html, manifest.webmanifest, sw.js e icon.svg.
+6. Clique em Commit changes.
+7. Aguarde o GitHub Pages publicar a atualização. Em Settings > Pages, use Visit site.
+
+BANCO CURRICULAR
+O site inclui atalhos para 11 documentos por componente curricular que estão hospedados no Google Drive/portal da SEEDUC-RJ, além dos 10 atalhos de seção enviados pelo criador e referências BNCC.
+Os arquivos PDF permanecem nas fontes oficiais. Esta versão organiza os links, mas não baixa nem incorpora o texto integral dos PDFs a uma base pesquisável interna.
+
+LIMITAÇÕES E PRIVACIDADE
+- Não há login, banco de dados central, sincronização entre aparelhos ou integração com IA.
+- Turmas, materiais e relatórios ficam apenas no armazenamento local do navegador.
+- Não insira dados pessoais sensíveis de estudantes. Prefira códigos/iniciais e proteja os relatórios.
+- As sugestões geradas são estruturas editáveis para revisão docente, não substituem o currículo oficial, o planejamento da rede ou avaliação profissional.
+- O uso é gratuito; o endereço público depende da configuração do GitHub Pages.
